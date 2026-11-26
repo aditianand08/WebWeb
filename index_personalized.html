@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya & Me - Our Love Story 💕</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #ff6b9d;
+      --secondary: #c06c84;
+      --accent: #fec8d8;
+      --purple: #9d4edd;
+      --blue: #4ea8de;
+      --gold: #ffd60a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      background: #fff0f5;
+    }
+
+    /* Floating Hearts */
+    .floating-hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      opacity: 0.6;
+      animation: floatHearts 15s infinite ease-in-out;
+    }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 5px 30px rgba(255, 107, 157, 0.2);
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 3rem;
+    }
+
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-heart {
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.2);
+      }
+
+      50% {
+        transform: scale(1);
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '💕';
+      position: absolute;
+      font-size: 400px;
+      opacity: 0.05;
+      animation: rotate 30s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1000px;
+    }
+
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      animation: fadeInBounce 1s ease;
+    }
+
+    @keyframes fadeInBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+
+      60% {
+        opacity: 1;
+        transform: translateY(10px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .hero .subtitle {
+      font-size: 1.8rem;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+
+    .hero-hearts {
+      font-size: 3rem;
+      margin: 2rem 0;
+    }
+
+    .hero-date {
+      font-size: 1.3rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 3rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 1.3rem 3.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      40% {
+        transform: translateX(-50%) translateY(-20px);
+      }
+
+      60% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Timeline */
+    .timeline {
+      background: white;
+    }
+
+    .timeline-container {
+      position: relative;
+      padding: 50px 0;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--primary), var(--purple));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      margin-bottom: 80px;
+      position: relative;
+      opacity: 0;
+      transition: all 0.6s;
+    }
+
+    .timeline-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item:nth-child(odd) {
+      transform: translateX(-50px);
+    }
+
+    .timeline-item:nth-child(even) {
+      transform: translateX(50px);
+      flex-direction: row-reverse;
+    }
+
+    .timeline-content {
+      width: 45%;
+      background: linear-gradient(135deg, #fff 0%, #ffe8f0 100%);
+      padding: 2.5rem;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+      border: 3px solid var(--accent);
+      transition: all 0.3s;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-10px);
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+      border: 5px solid white;
+    }
+
+    .timeline-date {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+
+    /* Gallery */
+    .gallery {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .gallery .section-title {
+      color: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 5px solid white;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-15px) rotate(2deg);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.2);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(255, 107, 157, 0.95), transparent);
+      padding: 2.5rem;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    /* Love Letter */
+    .love-letter {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      text-align: center;
+    }
+
+    .letter-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 4rem;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border: 5px solid var(--accent);
+      position: relative;
+    }
+
+    .letter-container::before {
+      content: '💌';
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 5rem;
+    }
+
+    .letter-container p {
+      font-size: 1.3rem;
+      line-height: 2;
+      color: #333;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .signature {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-top: 2rem;
+      text-align: right;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 150px 5%;
+    }
+
+    .final-cta h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .choice-buttons {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn {
+      padding: 1.5rem 3.5rem;
+      background: white;
+      color: #667eea;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      min-width: 220px;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-10px) scale(1.1);
+    }
+
+    .reveal-content {
+      margin-top: 3rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.6s;
+    }
+
+    .reveal-content.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 30px;
+      border: 5px solid white;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      font-size: 4rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .modal-message {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 2.5rem 3.5rem;
+      border-radius: 30px;
+      font-size: 1.4rem;
+      color: var(--primary);
+      max-width: 700px;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .timeline-line {
+        left: 30px;
+      }
+
+      .timeline-item {
+        flex-direction: column !important;
+        padding-left: 80px;
+      }
+
+      .timeline-content {
+        width: 100%;
+      }
+
+      .timeline-icon {
+        left: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-hearts" id="floating-hearts"></div>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#home" class="logo"><span class="logo-heart">💕</span> Aditya & Me</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#timeline">Our Journey</a></li>
+        <li><a href="#gallery">Memories</a></li>
+        <li><a href="#letter">Love Letter</a></li>
+        <li><a href="#forever">Forever</a></li>
+        <li><button class="music-btn" id="music-toggle"><i class="fas fa-music"></i> Music</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Aditya & Me 💕</h1>
+      <p class="subtitle">3 Years of Love, Laughter & Beautiful Memories</p>
+      <div class="hero-hearts">💙💜💖✨🌟</div>
+      <p class="hero-date">November 27, 2023 - November 27, 2026</p>
+      <a href="#timeline" class="cta-button">Our Love Story 💕</a>
+    </div>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <section class="timeline" id="timeline">
+    <h2 class="section-title">Our Beautiful Journey 🛤️</h2>
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">November 27, 2023 - 1 AM</div>
+          <h3>The Proposal 💍</h3>
+          <p>The night that changed everything! I proposed to you, Aditya, at 1 AM on November 27th. You said yes and
+            made me the happiest person alive! This was the beginning of our forever.</p>
+        </div>
+        <div class="timeline-icon">💍</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">November 27, 2023</div>
+          <h3>Our First Kiss 💋</h3>
+          <p>Later that same magical day, we shared our first kiss. My heart was racing, the world stopped, and I knew -
+            this is it. This is love.</p>
+        </div>
+        <div class="timeline-icon">💋</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Early Days</div>
+          <h3>You Cooked For Me 🍝</h3>
+          <p>The first time you made pasta for me! You used to make food with so much love. It was the most delicious
+            thing ever, made special because it came from your heart.</p>
+        </div>
+        <div class="timeline-icon">👨‍🍳</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">First Night Out</div>
+          <h3>Carnival Magic 🎡</h3>
+          <p>Our first night out together at the carnival! We rode the giant wheel and I felt so safe and loved in your
+            arms. We had chicken and Coca-Cola, and those simple moments became precious memories.</p>
+        </div>
+        <div class="timeline-icon">🎡</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">2024 - Bhopal Trip</div>
+          <h3>Our First Trip - Sakhii Begins 🚂</h3>
+          <p>We went to Bhopal for our startup Sakhii! The biryani at Moti Mahal, all the amazing food! But what I'll
+            never forget - when I cried in my sleep on the train, you held me and consoled me. You showed me I'm never
+            alone.</p>
+        </div>
+        <div class="timeline-icon">✈️</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">August 4, 2025</div>
+          <h3>Company Registration - Sakhii 🎉</h3>
+          <p>We registered our company Sakhii on August 4th, 2025! Our dream became real. We're not just partners in
+            love, but partners in life and business. Building something together made us even stronger!</p>
+        </div>
+        <div class="timeline-icon">🏢</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">2025 - Mumbai Trip</div>
+          <h3>Mumbai Beach Magic 🌊</h3>
+          <p>Our Mumbai trip was pure magic! The beach, our long walk, the seashore music of the sea... everything felt
+            perfect. Time should have stopped right there. You gave me my first flowers that day! I still have them. You
+            gave me new hope when I needed it most.</p>
+        </div>
+        <div class="timeline-icon">🌸</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">The Dark Times</div>
+          <h3>You Saved Me 🌟</h3>
+          <p>When I was in depression and wanted to end everything, you pulled me out of stress and darkness. You made
+            me smile again. You understood me without judgment, never judged my past. You showed me I deserve love. You
+            taught me to love myself and to love you. You literally saved my life.</p>
+        </div>
+        <div class="timeline-icon">💪</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Every Day Together</div>
+          <h3>Every Walk, Every Night Out ❤️</h3>
+          <p>Every walk, every night out, every time we go out - they all become precious memories. When I came to
+            Dehradun, you took me out and showed me around. Even when I did wrong things, you always forgave me. Your
+            love is unconditional and pure.</p>
+        </div>
+        <div class="timeline-icon">🚶‍♂️</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">My Birthday</div>
+          <h3>You Made It Special 🎂</h3>
+          <p>You made my birthday so much more special! Thank you for all the love, all the care, all the surprises. You
+            make every day feel like a celebration!</p>
+        </div>
+        <div class="timeline-icon">🎂</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">November 27, 2026</div>
+          <h3>Three Years Strong! 💕</h3>
+          <p>Here we are, Aditya - 3 beautiful years later! Through startup struggles, train rides to Bhopal, beaches in
+            Mumbai, tears and laughter, depression and hope - we've been through it all together. I love you more today
+            than ever. Forever grateful for you!</p>
+        </div>
+        <div class="timeline-icon">🎆</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2 class="section-title">Our Beautiful Memories 📸</h2>
+    <p style="text-align: center; font-size: 1.3rem; margin-bottom: 2rem;">Click any photo to see it bigger and read a
+      special message 💌</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-index="0">
+        <img src="images/photo1.jpg" alt="Our First Proposal Night">
+        <div class="gallery-overlay">
+          <h3>The Proposal Night 💍</h3>
+          <p>Click to see my message</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="1">
+        <img src="images/photo2.jpg" alt="Bhopal Trip">
+        <div class="gallery-overlay">
+          <h3>Bhopal Adventures 🚂</h3>
+          <p>Click to see my message</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="2">
+        <img src="images/photo3.jpg" alt="Mumbai Beach">
+        <div class="gallery-overlay">
+          <h3>Mumbai Beach Walk 🌊</h3>
+          <p>Click to see my message</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="3">
+        <img src="images/photo4.jpg" alt="Together Forever">
+        <div class="gallery-overlay">
+          <h3>Always Together 💕</h3>
+          <p>Click to see my message</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="4">
+        <img src="images/photo5.jpg" alt="Perfect Moment">
+        <div class="gallery-overlay">
+          <h3>Perfect Moments 💖</h3>
+          <p>Click to see my message</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="love-letter" id="letter">
+    <h2 class="section-title">A Letter From My Heart 💌</h2>
+    <div class="letter-container">
+      <p><strong>My Dearest Aditya,</strong></p>
+      <p>Three years ago, on November 27th at 1 AM, I proposed to you and you said yes. That moment changed my life
+        forever. You didn't just become my boyfriend - you became my savior, my best friend, my partner in Sakhii, and
+        my reason to smile.</p>
+      <p>I'll never forget our first kiss that same day. I'll never forget the first time you cooked pasta for me with
+        so much love. Our first night out at the carnival on the giant wheel - I felt so safe with you. The chicken and
+        Coca-Cola we shared that night tasted like happiness.</p>
+      <p>When we went to Bhopal for Sakhii, the biryani at Moti Mahal was amazing, but what I remember most is you
+        holding me when I cried in my sleep on the train. You consoled me without asking questions. That's when I knew
+        you'd always be there.</p>
+      <p>August 4, 2025 - we registered Sakhii! Our dream became real. Then Mumbai... Oh Aditya, that beach walk, the
+        sound of the sea, everything was perfect. You gave me my first flowers that day. I still have them. You gave me
+        hope.</p>
+      <p>You don't even know this, but when I was in depression and wanted to end my life, you pulled me out of that
+        darkness. You made me smile again. You understood me without judgment. You never judged my past. You showed me I
+        deserve love. You taught me to love myself and to love you.</p>
+      <p>I never thought I could get love, but you taught me that love exists. Every walk we take, every night out, even
+        when I came to Dehradun and you took me out - every moment with you is precious. You forgave me even when I did
+        wrong things. That's true love.</p>
+      <p>You made my birthday so special. Thank you for all the love, all the care, all the patience, and all the
+        forgiveness. Thank you for choosing me every single day.</p>
+      <p>Here's to 3 amazing years, Aditya, and to forever more.</p>
+      <p class="signature">Forever yours, 💕<br>Your Love</p>
+    </div>
+  </section>
+
+  <section class="final-cta" id="forever">
+    <h2>Forever With You, Aditya 💍</h2>
+    <p style="font-size: 1.8rem; margin-bottom: 3rem;">Three years down, forever to go...</p>
+    <div class="choice-buttons">
+      <button class="choice-btn" id="yes-btn">I Love You! 💕</button>
+      <button class="choice-btn" id="forever-btn">Forever & Always! 💖</button>
+    </div>
+    <div class="reveal-content" id="reveal">
+      <div style="font-size: 6rem; margin-bottom: 2rem; animation: heartbeat 1.5s infinite;">❤️💙💜💖✨🌟</div>
+      <h3 style="font-size: 3rem; margin-bottom: 1.5rem;">I LOVE YOU SO MUCH, ADITYA!</h3>
+      <p style="font-size: 1.8rem; line-height: 2;">Thank you for being my everything. Thank you for Sakhii, for Bhopal,
+        for Mumbai, for every moment. Thank you for saving me. Here's to forever together! 💕✨</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> and endless love for Aditya</p>
+    <p>November 27, 2026 | 3 Years of Beautiful Memories 💕</p>
+  </footer>
+
+  <div class="modal" id="photo-modal">
+    <span class="modal-close" id="modal-close">&times;</span>
+    <img class="modal-content" id="modal-img">
+    <div class="modal-message" id="modal-message"></div>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const photoMessages = [
+      "November 27, 2023 - The night I proposed to you at 1 AM. You said yes and made me the happiest! This is where our forever began, Aditya. 💍",
+      "Our Bhopal trip for Sakhii! Remember the biryani at Moti Mahal? And when you held me on the train when I cried? You showed me what love truly means. 🚂💕",
+      "Mumbai beach walk - the sound of the sea, our long walk, everything was perfect. You gave me my first flowers that day! I still have them, my love. 🌊🌸",
+      "Every moment with you is precious. Through Sakhii, through struggles, through everything - you've been my rock, Aditya. Thank you for being you. 💪❤️",
+      "You saved me from depression, taught me to love myself, never judged my past. You're my hero, my everything. I love you so much, Aditya! 🌟💕"
+    ];
+
+    function createFloatingHearts() {
+      const container = document.getElementById('floating-hearts');
+      const hearts = ['💕', '💖', '💗', '💙', '💜', '❤️', '✨'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 15 + 's';
+        container.appendChild(heart);
+      }
+    }
+    createFloatingHearts();
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    timelineItems.forEach(item => observer.observe(item));
+
+    const modal = document.getElementById('photo-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalMessage = document.getElementById('modal-message');
+    const modalClose = document.getElementById('modal-close');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const index = item.dataset.index;
+        modal.classList.add('show');
+        modalImg.src = item.querySelector('img').src;
+        modalMessage.textContent = photoMessages[index];
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+    const musicToggle = document.getElementById('music-toggle');
+    const bgMusic = document.getElementById('bg-music');
+    let isPlaying = false;
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicToggle.innerHTML = '<i class="fas fa-music"></i> Music';
+      } else {
+        bgMusic.play().catch(() => alert('Add music.mp3 to enable background music! 🎵'));
+        musicToggle.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    function showReveal() {
+      document.querySelector('.choice-buttons').style.display = 'none';
+      document.getElementById('reveal').classList.add('show');
+      const emojis = ['🎆', '🎇', '✨', '🎉', '🎊', '💫', '⭐', '💙', '💜', '❤️', '💕', '💖'];
+      for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+          const firework = document.createElement('div');
+          firework.style.cssText = 'position:fixed;left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;font-size:' + (Math.random() * 30 + 20) + 'px;z-index:10001;pointer-events:none';
+          firework.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          document.body.appendChild(firework);
+          setTimeout(() => firework.remove(), 2000);
+        }, i * 50);
+      }
+    }
+
+    document.getElementById('yes-btn').addEventListener('click', showReveal);
+    document.getElementById('forever-btn').addEventListener('click', showReveal);
+
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function () {
+        this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="400"%3E%3Crect fill="%23ff6b9d" width="600" height="400"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="28" fill="white"%3E💕 Add your photo here 💕%3C/text%3E%3C/svg%3E';
+      });
+    });
+  </script>
+</body>
+
+</html>
